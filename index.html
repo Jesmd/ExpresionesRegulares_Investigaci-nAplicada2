@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="img/iconoexpresiones.jpg">
+    <title>Probador de Expresiones Regulares</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <h1>Expresiones Regulares</h1>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="seccion">
+            <div class="tarjeta">
+                <label for="selectorEjemplo">Expresiones de ejemplo</label>
+                <select id="selectorEjemplo">
+                    <option value="" disabled>Elige una...</option>
+                    <option value="telefono">Teléfono de El Salvador</option>
+                    <option value="correo">Correo electrónico</option>
+                    <option value="dui">DUI</option>
+                    <option value="clave">Contraseña segura</option>
+                </select>
+                <p class="descripcion" id="descripcionEjemplo"></p>
+
+                <label for="campoExpresion">Expresión regular</label>
+                <input type="text" id="campoExpresion" placeholder="Ejemplo: \d+">
+
+                <label for="campoBanderas">Banderas</label>
+                <input type="text" id="campoBanderas" placeholder="Ejemplo: gi" maxlength="5">
+
+                <label for="campoTexto">Texto a evaluar</label>
+                <textarea id="campoTexto" rows="5" placeholder="Escribe aquí el texto donde se buscará"></textarea>
+
+                <button type="button" id="botonBuscar"><i class="bi bi-search"></i> Buscar coincidencias</button>
+                <button type="button" id="botonLimpiar" class="secundario"><i class = "bi bi-trash"></i> Limpiar</button>
+
+                <p class="resultado" id="resultadoBusqueda"></p>
+                <ul class="lista-coincidencias" id="listaCoincidencias"></ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Investigación Aplicada 2 - Jesús León </p>
+    </footer>
+
+    <script src="js/regex.js"></script>
+</body>
+
+</html>
