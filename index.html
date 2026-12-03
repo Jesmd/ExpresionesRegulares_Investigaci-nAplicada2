@@ -14,6 +14,7 @@
 
     <header class="encabezado">
         <h1>Expresiones Regulares</h1>
+        <button type="button" id="botonInfo"><i class="bi bi-info-circle"></i> Información</button>
     </header>
 
     <main class="contenedor">
@@ -22,22 +23,23 @@
             <div class="tarjeta">
                 <label for="selectorEjemplo">Expresiones de ejemplo</label>
                 <select id="selectorEjemplo">
-                    <option value="" disabled>Elige una...</option>
+                    <option value="" >Elige una...</option>
                     <option value="telefono">Teléfono de El Salvador</option>
                     <option value="correo">Correo electrónico</option>
                     <option value="dui">DUI</option>
                     <option value="clave">Contraseña segura</option>
+                    <option value ="libre">Sandbox</option>
                 </select>
                 <p class="descripcion" id="descripcionEjemplo"></p>
 
                 <label for="campoExpresion">Expresión regular</label>
-                <input type="text" id="campoExpresion" placeholder="Ejemplo: \d+">
+                <input type="text" id="campoExpresion" placeholder="Ejemplo: \d+" readonly>
 
                 <label for="campoBanderas">Banderas</label>
-                <input type="text" id="campoBanderas" placeholder="Ejemplo: gi" maxlength="5">
+                <input type="text" id="campoBanderas" placeholder="Ejemplo: gi" maxlength="5" readonly>
 
                 <label for="campoTexto">Texto a evaluar</label>
-                <textarea id="campoTexto" rows="5" placeholder="Escribe aquí el texto donde se buscará"></textarea>
+                <textarea id="campoTexto" rows="5" placeholder="Escribe aquí el texto donde se buscará" readonly></textarea>
 
                 <button type="button" id="botonBuscar"><i class="bi bi-search"></i> Buscar coincidencias</button>
                 <button type="button" id="botonLimpiar" class="secundario"><i class = "bi bi-trash"></i> Limpiar</button>

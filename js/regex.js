@@ -33,19 +33,33 @@ descripcion: "Contraseña de mínimo 8 caracteres con mayúscula, minúscula y n
 const parrafoDescripcion = document.querySelector("#descripcionEjemplo");
 
 
-selectorVariable.addEventListener("change",  function(){
+selectorVariable.addEventListener("change", function () {
     const clave = selectorVariable.value;
 
-    if(clave === ""){
-        inputCampoexpresion.value="";
-        inputCampobanderas.value="";
+    if (clave === "") {
+        ponerBloqueo(true, true, true);
+        inputCampoexpresion.readOnly = true;
+        inputCampoexpresion.value = "";
+        inputCampobanderas.value = "";
         parrafoDescripcion.textContent = "";
         return;
     }
+
+    if (clave === "libre") {
+        ponerBloqueo(false, false, false);
+        inputCampoexpresion.readOnly = false;
+        inputCampoexpresion.value = "";
+        inputCampobanderas.value = "";
+        parrafoDescripcion.textContent = "Sandbox: escribe tu propia expresión regular y tus banderas.";
+        return;
+    }
+
+    ponerBloqueo(true, false, false);
+    inputCampoexpresion.readOnly = true;
     inputCampoexpresion.value = ejemplos[clave].expresion.source;
-    inputCampobanderas.value = ejemplos[clave].expresion.flags ;
+    inputCampobanderas.value = ejemplos[clave].expresion.flags;
     parrafoDescripcion.textContent = ejemplos[clave].descripcion;
-})
+});
 
 console.log(ejemplos.correo.descripcion)
 console.log(ejemplos.telefono.expresion)
@@ -57,7 +71,7 @@ botonBuscar.addEventListener("click", function(){
    
    
     if (inputCampoexpresion.value === ""){
-        resultadoBusqueda.textContent = "Escribe o elige una expresion regular";
+        resultadoBusqueda.textContent = "Escribe o elige una expresión regular";
         resultadoBusqueda.className = "resultado incorrecto";
         return;
     }
@@ -101,4 +115,11 @@ botonLimpiar.addEventListener("click", function (){
     resultadoBusqueda.textContent = "";
     resultadoBusqueda.className = "resultado";
     listaCoincidencias.innerHTML = "";
+    ponerBloqueo(true, true, true);
 });
+
+function ponerBloqueo(expresion, banderas, texto) {
+    inputCampoexpresion.readOnly = expresion;
+    inputCampobanderas.readOnly = banderas;
+    campoTexto.readOnly = texto;
+}
