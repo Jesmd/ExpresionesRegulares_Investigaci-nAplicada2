@@ -23,29 +23,42 @@
             <div class="tarjeta">
                 <label for="selectorEjemplo">Expresiones de ejemplo</label>
                 <select id="selectorEjemplo">
-                    <option value="" >Elige una...</option>
+                    <option value="">Elige una...</option>
                     <option value="telefono">Teléfono de El Salvador</option>
                     <option value="correo">Correo electrónico</option>
                     <option value="dui">DUI</option>
                     <option value="clave">Contraseña segura</option>
-                    <option value ="libre">Sandbox</option>
+                    <option value="libre">Sandbox</option>
                 </select>
                 <p class="descripcion" id="descripcionEjemplo"></p>
 
                 <label for="campoExpresion">Expresión regular</label>
-                <input type="text" id="campoExpresion" placeholder="Ejemplo: \d+" readonly>
-
+                <div class="campo-regex">
+                    <span>/</span>
+                    <input type="text" id="campoExpresion" placeholder="Ejemplo: \d+" readonly>
+                    <span id="sufijoBanderas">/</span>
+                </div>
                 <label for="campoBanderas">Banderas</label>
                 <input type="text" id="campoBanderas" placeholder="Ejemplo: gi" maxlength="5" readonly>
 
                 <label for="campoTexto">Texto a evaluar</label>
-                <textarea id="campoTexto" rows="5" placeholder="Escribe aquí el texto donde se buscará" readonly></textarea>
+                <textarea id="campoTexto" rows="5" placeholder="Escribe aquí el texto donde se buscará"
+                    readonly></textarea>
 
                 <button type="button" id="botonBuscar"><i class="bi bi-search"></i> Buscar coincidencias</button>
-                <button type="button" id="botonLimpiar" class="secundario"><i class = "bi bi-trash"></i> Limpiar</button>
+                <button type="button" id="botonLimpiar" class="secundario"><i class="bi bi-trash"></i> Limpiar</button>
 
                 <p class="resultado" id="resultadoBusqueda"></p>
-                <ul class="lista-coincidencias" id="listaCoincidencias"></ul>
+                <table class="tabla-coincidencias">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Coincidencia</th>
+                            <th>Posición</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaCoincidencias"></tbody>
+                </table>
             </div>
         </section>
 

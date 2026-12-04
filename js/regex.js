@@ -3,12 +3,21 @@
 const inputCampoexpresion = document.querySelector("#campoExpresion");
 const inputCampobanderas = document.querySelector("#campoBanderas");
 const selectorVariable = document.querySelector("#selectorEjemplo");
+const sufijoBanderas = document.querySelector("#sufijoBanderas");
+
 
 const botonBuscar  = document.querySelector("#botonBuscar");
 const campoTexto = document.querySelector("#campoTexto");
 const resultadoBusqueda = document.querySelector("#resultadoBusqueda");
 const listaCoincidencias = document.querySelector("#listaCoincidencias");
 const botonLimpiar = document.querySelector("#botonLimpiar");
+
+
+//Sonidos
+const sonidoValido = new Audio("sonido/valido.mp3")
+const sonidoError = new Audio("sonido/error.mp3")
+const sonidoLimpiar = new Audio("sonido/limpiar.mp3")
+
 
 //Ejemplos de las expresiones
 const ejemplos = {
@@ -66,12 +75,11 @@ console.log(ejemplos.telefono.expresion)
 
 
 botonBuscar.addEventListener("click", function(){
-   listaCoincidencias.innerHTML = "";
-   
-   
-   
+    listaCoincidencias.innerHTML = "";
+
     if (inputCampoexpresion.value === ""){
         resultadoBusqueda.textContent = "Escribe o elige una expresión regular";
+        sonidoError.play();
         resultadoBusqueda.className = "resultado incorrecto";
         return;
     }
@@ -81,25 +89,26 @@ botonBuscar.addEventListener("click", function(){
         if (!banderas.includes("g")){
             banderas += "g";
         }
-    
 
-    const patron = new RegExp(inputCampoexpresion.value, banderas)
-    const coincidencias = campoTexto.value.match(patron);
+        const patron = new RegExp(inputCampoexpresion.value, banderas)
+        const coincidencias = [...campoTexto.value.matchAll(patron)];
 
-    if (coincidencias === null){
-        resultadoBusqueda.textContent = "No se encontraron coincidencias"
-        resultadoBusqueda.className="resultado incorrecto";
-    }else{
-        resultadoBusqueda.textContent = "Coincidencias encontradas: "
-        resultadoBusqueda.className="resultado correcto";
-
-        coincidencias.forEach(function (coincidencia){
-            const elemento = document.createElement("li")
-            elemento.textContent = coincidencia;
-            listaCoincidencias.appendChild(elemento);
-        })
-    }
+        if (coincidencias.length === 0){
+            resultadoBusqueda.textContent = "No se encontraron coincidencias"
+            resultadoBusqueda.className = "resultado incorrecto";
+            sonidoError.play();
+        }else{
+            resultadoBusqueda.textContent = "Se encontraron " + coincidencias.length + " coincidencias"
+            resultadoBusqueda.className = "resultado correcto";
+            sonidoValido.play();
+            coincidencias.forEach(function (coincidencia, indice){
+                const fila = document.createElement("tr")
+                fila.innerHTML = "<td>" + (indice + 1) + "</td><td>" + coincidencia[0] + "</td><td>" + coincidencia.index + "</td>";
+                listaCoincidencias.appendChild(fila);
+            })
+        }
     }catch (error){
+        console.log(error);
         resultadoBusqueda.textContent = "La expresión o las banderas no son válidas"
         resultadoBusqueda.className = "resultado incorrecto";
     }
@@ -115,6 +124,8 @@ botonLimpiar.addEventListener("click", function (){
     resultadoBusqueda.textContent = "";
     resultadoBusqueda.className = "resultado";
     listaCoincidencias.innerHTML = "";
+    actualizarSufijo();
+    sonidoLimpiar.play();
     ponerBloqueo(true, true, true);
 });
 
@@ -123,3 +134,10 @@ function ponerBloqueo(expresion, banderas, texto) {
     inputCampobanderas.readOnly = banderas;
     campoTexto.readOnly = texto;
 }
+
+function actualizarSufijo() {
+    sufijoBanderas.textContent = "/" + inputCampobanderas.value;
+}
+
+selectorVariable.addEventListener("change", actualizarSufijo);
+inputCampobanderas.addEventListener("input", actualizarSufijo);

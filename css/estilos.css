@@ -19,9 +19,14 @@ display: flex;
 padding: 10px 15px;
 }
 
-.encabezado button{
-    margin-left: auto;
+.encabezado button {
+margin-left: auto;
+background-color: transparent;
+border: 1px solid #fff;
+}
 
+.encabezado button:hover {
+background-color: rgba(255, 255, 255, 0.15);
 }
 
 .encabezado h1 {
@@ -137,13 +142,30 @@ color: #1e8449;
 color: #c0392b;
 }
 
-.lista-coincidencias {
-margin-top: 10px;
-padding-left: 20px;
+button {
+background-color: #2f8313;
+color: #fff;
+border: none;
+padding: 10px 20px;
+font-size: 15px;
+font-weight: 600;
+border-radius: 8px;
+cursor: pointer;
 }
 
-.lista-coincidencias li {
-margin-bottom: 4px;
+button:hover {
+background-color: #25680f;
+}
+
+button.secundario {
+background-color: #fff;
+color: #333;
+border: 1px solid #b8c2d0;
+margin-left: 8px;
+}
+
+button.secundario:hover {
+background-color: #f1f3f5;
 }
 
 .pie {
@@ -160,4 +182,62 @@ input[readonly] {
 
 textarea[readonly]{
      background-color: #e9ecef;
+}
+
+.campo-regex {
+display: flex;
+align-items: center;
+gap: 6px;
+padding: 0 12px;
+margin-bottom: 10px;
+background-color: #e9ecef;
+border: 1px solid #b8c2d0;
+border-radius: 8px;
+font-family: Consolas, 'Courier New', monospace;
+color: #555;
+}
+
+.campo-regex:focus-within {
+border-color: #2f8313;
+}
+
+.campo-regex input,
+.campo-regex input[readonly] {
+flex: 1;
+border: none;
+background-color: transparent;
+margin-bottom: 0;
+padding: 10px 0;
+font-family: inherit;
+color: #222;
+}
+
+.tabla-coincidencias {
+width: 100%;
+margin-top: 10px;
+border-collapse: separate;
+border-spacing: 0;
+border: 1px solid #dde2e8;
+border-radius: 8px;
+overflow: hidden;
+font-size: 15px;
+}
+
+.tabla-coincidencias:has(tbody:empty) {
+display: none;
+}
+
+.tabla-coincidencias th {
+background-color: #f1f3f5;
+text-align: left;
+padding: 10px 14px;
+}
+
+.tabla-coincidencias td {
+padding: 10px 14px;
+border-top: 1px solid #dde2e8;
+}
+
+.tabla-coincidencias td:last-child {
+color: #2f6fa3;
 }
