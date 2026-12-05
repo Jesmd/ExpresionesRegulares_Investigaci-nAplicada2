@@ -11,12 +11,34 @@
 </head>
 
 <body>
-
+        <!--Encabezado-->
     <header class="encabezado">
         <h1>Expresiones Regulares</h1>
         <button type="button" id="botonInfo"><i class="bi bi-info-circle"></i> Información</button>
     </header>
 
+    <!--Btn Información-->
+
+    <div id="panelInfo" class="panel-info" hidden>
+        <h2>¿Cómo funciona?</h2>
+        <p>Esta herramienta busca coincidencias de una expresión regular dentro de un texto.</p>
+        <ol>
+            <li>Elige un ejemplo o escribe tu propia expresión.</li>
+            <li>Agrega banderas si las necesitas (por ejemplo: gi).</li>
+            <li>Escribe o pega el texto a evaluar.</li>
+            <li>Pulsa "Buscar coincidencias".</li>
+        </ol>
+        <h3>Banderas</h3>
+        <ul>
+            <li><b>g</b>: busca todas las coincidencias, no solo la primera.</li>
+            <li><b>i</b>: no distingue mayúsculas de minúsculas.</li>
+            <li><b>m</b>: ^ y $ funcionan en cada línea.</li>
+            <li><b>s</b>: el punto también incluye saltos de línea.</li>
+            <li><b>u</b>: modo Unicode.</li>
+        </ul>
+    </div>
+
+    <!--Formulario-->
     <main class="contenedor">
 
         <section class="seccion">
@@ -64,6 +86,7 @@
 
     </main>
 
+    <!--Pie de página-->
     <footer class="pie">
         <p>Investigación Aplicada 2 - Jesús León </p>
     </footer>
