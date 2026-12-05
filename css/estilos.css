@@ -176,12 +176,16 @@ padding: 15px;
 font-size: 14px;
 }
 
-input[readonly] {
-    background-color: #e9ecef;
+input[readonly],
+textarea[readonly] {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+  caret-color: transparent;
 }
 
-textarea[readonly]{
-     background-color: #e9ecef;
+input[readonly]:focus,
+textarea[readonly]:focus {
+  border-color: #b8c2d0;
 }
 
 .campo-regex {
